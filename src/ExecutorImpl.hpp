@@ -29,5 +29,15 @@ private:
 
     Pose pose;
     int currentSpeed = defaultSpeed;
-};
+
+private:
+    class MoveCommand final
+    {
+    public:
+        void DoOperate(ExecutorImpl& executor) const noexcept
+        {
+            executor.Move();
+        }
+    };  // class MoveCommand
+};  // class ExecutorImpl
 }  // namespace adas

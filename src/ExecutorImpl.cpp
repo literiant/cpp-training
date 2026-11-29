@@ -1,7 +1,7 @@
 #include "ExecutorImpl.hpp"
 
+#include <memory>
 #include <new>
-
 namespace adas
 {
 namespace
@@ -79,22 +79,13 @@ void ExecutorImpl::SpeedToggle(void) noexcept
 void ExecutorImpl::Execute(const std::string& commands) noexcept
 {
     for (const auto command : commands) {
-        switch (command) {
-        case 'M':
-            Move();
-            break;
-        case 'L':
+        if ('M' == command) {
+            std::unique_ptr<MoveCommand> cmder = std::make_unique<MoveCommand>();
+            cmder->DoOperate(*this);
+        } else if ('L' == command)
             pose.heading = TurnLeft(pose.heading);
-            break;
-        case 'R':
+        else if ('R' == command)
             pose.heading = TurnRight(pose.heading);
-            break;
-        case 'F':
-            SpeedToggle();
-            break;
-        default:
-            break;
-        }
     }
 }
 
