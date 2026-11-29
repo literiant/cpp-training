@@ -52,5 +52,10 @@ private:
     public:
         void DoOperate(ExecutorImpl& executor) const noexcept override;
     };  // class TurnRightCommand
+    class FastToggleCommand final : public ICommand
+    {
+    public:
+        void DoOperate(ExecutorImpl& executor) const noexcept override;
+    };
 };  // class ExecutorImpl
 }  // namespace adas

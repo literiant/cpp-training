@@ -90,7 +90,10 @@ void ExecutorImpl::TurnRightCommand::DoOperate(ExecutorImpl& executor) const noe
 {
     executor.pose.heading = TurnRight(executor.pose.heading);
 }
-
+void ExecutorImpl::FastToggleCommand::DoOperate(ExecutorImpl& executor) const noexcept
+{
+    executor.SpeedToggle();
+}
 void ExecutorImpl::Execute(const std::string& commands) noexcept
 {
     for (const auto command : commands) {
@@ -102,8 +105,7 @@ void ExecutorImpl::Execute(const std::string& commands) noexcept
         } else if ('R' == command) {
             cmder = std::make_unique<TurnRightCommand>();
         } else if ('F' == command) {
-            SpeedToggle();
-            continue;
+            cmder = std::make_unique<FastToggleCommand>();
         } else {
             continue;
         }
