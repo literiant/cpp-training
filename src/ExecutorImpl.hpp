@@ -31,13 +31,26 @@ private:
     int currentSpeed = defaultSpeed;
 
 private:
-    class MoveCommand final
+    class ICommand
     {
     public:
-        void DoOperate(ExecutorImpl& executor) const noexcept
-        {
-            executor.Move();
-        }
+        virtual ~ICommand() = default;
+        virtual void DoOperate(ExecutorImpl& executor) const noexcept = 0;
+    };  // class ICommand
+    class MoveCommand final : public ICommand
+    {
+    public:
+        void DoOperate(ExecutorImpl& executor) const noexcept override;
     };  // class MoveCommand
+    class TurnLeftCommand final : public ICommand
+    {
+    public:
+        void DoOperate(ExecutorImpl& executor) const noexcept override;
+    };  // class TurnLeftCommand
+    class TurnRightCommand final : public ICommand
+    {
+    public:
+        void DoOperate(ExecutorImpl& executor) const noexcept override;
+    };  // class TurnRightCommand
 };  // class ExecutorImpl
 }  // namespace adas

@@ -76,16 +76,38 @@ void ExecutorImpl::SpeedToggle(void) noexcept
     currentSpeed = (currentSpeed == defaultSpeed) ? accelerateSpeed : defaultSpeed;
 }
 
+void ExecutorImpl::MoveCommand::DoOperate(ExecutorImpl& executor) const noexcept
+{
+    executor.Move();
+}
+
+void ExecutorImpl::TurnLeftCommand::DoOperate(ExecutorImpl& executor) const noexcept
+{
+    executor.pose.heading = TurnLeft(executor.pose.heading);
+}
+
+void ExecutorImpl::TurnRightCommand::DoOperate(ExecutorImpl& executor) const noexcept
+{
+    executor.pose.heading = TurnRight(executor.pose.heading);
+}
+
 void ExecutorImpl::Execute(const std::string& commands) noexcept
 {
     for (const auto command : commands) {
+        std::unique_ptr<ICommand> cmder;
         if ('M' == command) {
-            std::unique_ptr<MoveCommand> cmder = std::make_unique<MoveCommand>();
-            cmder->DoOperate(*this);
-        } else if ('L' == command)
-            pose.heading = TurnLeft(pose.heading);
-        else if ('R' == command)
-            pose.heading = TurnRight(pose.heading);
+            cmder = std::make_unique<MoveCommand>();
+        } else if ('L' == command) {
+            cmder = std::make_unique<TurnLeftCommand>();
+        } else if ('R' == command) {
+            cmder = std::make_unique<TurnRightCommand>();
+        } else if ('F' == command) {
+            SpeedToggle();
+            continue;
+        } else {
+            continue;
+        }
+        cmder->DoOperate(*this);
     }
 }
 
