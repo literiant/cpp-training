@@ -18,17 +18,26 @@ public:
     Pose Query(void) const noexcept override;
 
 private:
-    // 沿当前朝向前进一格，步长由 currentSpeed 决定
-    void Move(void) noexcept;
-    // 切换速度：普通速度 <-> 加速速度
-    void SpeedToggle(void) noexcept;
-
-private:
     static constexpr int defaultSpeed = 1;
     static constexpr int accelerateSpeed = 2;
-
+    static constexpr int inertia = 1;
     Pose pose;
     int currentSpeed = defaultSpeed;
+
+private:
+    // 沿当前朝向前进一格，步长由 speed 决定
+    void Move(int speed) noexcept;
+    // 切换速度：普通速度 <-> 加速速度
+    void SpeedToggle(void) noexcept;
+    // 左转（逆时针）：E -> N -> W -> S -> E
+    char TurnLeft(char heading) noexcept;
+    // 右转（顺时针）：E -> S -> W -> N -> E
+    char TurnRight(char heading) noexcept;
+
+    inline bool isFast(void) noexcept
+    {
+        return currentSpeed > defaultSpeed;
+    }
 
 private:
     class ICommand

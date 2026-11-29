@@ -4,10 +4,37 @@
 #include <new>
 namespace adas
 {
-namespace
+Executor* Executor::NewExecutor(const Pose& pose) noexcept
 {
+    return new (std::nothrow) ExecutorImpl(pose);
+}
+
+ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept : pose(pose)
+{
+}
+
+void ExecutorImpl::Move(int speed) noexcept
+{
+    // 按当前朝向移动一格，步长由 currentSpeed 决定
+    switch (pose.heading) {
+    case 'N':
+        pose.y += speed;
+        break;
+    case 'S':
+        pose.y -= speed;
+        break;
+    case 'E':
+        pose.x += speed;
+        break;
+    case 'W':
+        pose.x -= speed;
+        break;
+    default:
+        break;
+    }
+}
 // 左转（逆时针）：E -> N -> W -> S -> E
-char TurnLeft(char heading) noexcept
+char ExecutorImpl::TurnLeft(char heading) noexcept
 {
     switch (heading) {
     case 'E':
@@ -24,7 +51,7 @@ char TurnLeft(char heading) noexcept
 }
 
 // 右转（顺时针）：E -> S -> W -> N -> E
-char TurnRight(char heading) noexcept
+char ExecutorImpl::TurnRight(char heading) noexcept
 {
     switch (heading) {
     case 'E':
@@ -39,38 +66,6 @@ char TurnRight(char heading) noexcept
         return heading;
     }
 }
-}  // namespace
-
-Executor* Executor::NewExecutor(const Pose& pose) noexcept
-{
-    return new (std::nothrow) ExecutorImpl(pose);
-}
-
-ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept : pose(pose)
-{
-}
-
-void ExecutorImpl::Move(void) noexcept
-{
-    // 按当前朝向移动一格，步长由 currentSpeed 决定
-    switch (pose.heading) {
-    case 'N':
-        pose.y += currentSpeed;
-        break;
-    case 'S':
-        pose.y -= currentSpeed;
-        break;
-    case 'E':
-        pose.x += currentSpeed;
-        break;
-    case 'W':
-        pose.x -= currentSpeed;
-        break;
-    default:
-        break;
-    }
-}
-
 void ExecutorImpl::SpeedToggle(void) noexcept
 {
     currentSpeed = (currentSpeed == defaultSpeed) ? accelerateSpeed : defaultSpeed;
@@ -78,17 +73,23 @@ void ExecutorImpl::SpeedToggle(void) noexcept
 
 void ExecutorImpl::MoveCommand::DoOperate(ExecutorImpl& executor) const noexcept
 {
-    executor.Move();
+    executor.Move(executor.currentSpeed);
 }
 
 void ExecutorImpl::TurnLeftCommand::DoOperate(ExecutorImpl& executor) const noexcept
 {
-    executor.pose.heading = TurnLeft(executor.pose.heading);
+    if (executor.isFast()) {
+        executor.Move(inertia);
+    }
+    executor.pose.heading = executor.TurnLeft(executor.pose.heading);
 }
 
 void ExecutorImpl::TurnRightCommand::DoOperate(ExecutorImpl& executor) const noexcept
 {
-    executor.pose.heading = TurnRight(executor.pose.heading);
+    if (executor.isFast()) {
+        executor.Move(inertia);
+    }
+    executor.pose.heading = executor.TurnRight(executor.pose.heading);
 }
 void ExecutorImpl::FastToggleCommand::DoOperate(ExecutorImpl& executor) const noexcept
 {
