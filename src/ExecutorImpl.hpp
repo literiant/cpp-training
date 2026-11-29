@@ -18,6 +18,16 @@ public:
     Pose Query(void) const noexcept override;
 
 private:
+    // 沿当前朝向前进一格，步长由 currentSpeed 决定
+    void Move(void) noexcept;
+    // 切换速度：普通速度 <-> 加速速度
+    void SpeedToggle(void) noexcept;
+
+private:
+    static constexpr int defaultSpeed = 1;
+    static constexpr int accelerateSpeed = 2;
+
     Pose pose;
+    int currentSpeed = defaultSpeed;
 };
 }  // namespace adas

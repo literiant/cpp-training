@@ -4,22 +4,12 @@
 
 namespace adas
 {
-Executor* Executor::NewExecutor(const Pose& pose) noexcept
-{
-    return new (std::nothrow) ExecutorImpl(pose);
-}
-
-ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept : pose(pose)
-{
-}
-
 namespace
 {
 // 左转（逆时针）：E -> N -> W -> S -> E
 char TurnLeft(char heading) noexcept
 {
-    switch (heading)
-    {
+    switch (heading) {
     case 'E':
         return 'N';
     case 'N':
@@ -36,8 +26,7 @@ char TurnLeft(char heading) noexcept
 // 右转（顺时针）：E -> S -> W -> N -> E
 char TurnRight(char heading) noexcept
 {
-    switch (heading)
-    {
+    switch (heading) {
     case 'E':
         return 'S';
     case 'S':
@@ -52,39 +41,56 @@ char TurnRight(char heading) noexcept
 }
 }  // namespace
 
+Executor* Executor::NewExecutor(const Pose& pose) noexcept
+{
+    return new (std::nothrow) ExecutorImpl(pose);
+}
+
+ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept : pose(pose)
+{
+}
+
+void ExecutorImpl::Move(void) noexcept
+{
+    // 按当前朝向移动一格，步长由 currentSpeed 决定
+    switch (pose.heading) {
+    case 'N':
+        pose.y += currentSpeed;
+        break;
+    case 'S':
+        pose.y -= currentSpeed;
+        break;
+    case 'E':
+        pose.x += currentSpeed;
+        break;
+    case 'W':
+        pose.x -= currentSpeed;
+        break;
+    default:
+        break;
+    }
+}
+
+void ExecutorImpl::SpeedToggle(void) noexcept
+{
+    currentSpeed = (currentSpeed == defaultSpeed) ? accelerateSpeed : defaultSpeed;
+}
+
 void ExecutorImpl::Execute(const std::string& commands) noexcept
 {
-    for (const auto command : commands)
-    {
-        switch (command)
-        {
+    for (const auto command : commands) {
+        switch (command) {
         case 'M':
-            // M 指令：沿当前朝向前进一格
-            switch (pose.heading)
-            {
-            case 'N':
-                ++pose.y;
-                break;
-            case 'S':
-                --pose.y;
-                break;
-            case 'E':
-                ++pose.x;
-                break;
-            case 'W':
-                --pose.x;
-                break;
-            default:
-                break;
-            }
+            Move();
             break;
         case 'L':
-            // L 指令：左转
             pose.heading = TurnLeft(pose.heading);
             break;
         case 'R':
-            // R 指令：右转
             pose.heading = TurnRight(pose.heading);
+            break;
+        case 'F':
+            SpeedToggle();
             break;
         default:
             break;
