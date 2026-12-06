@@ -70,32 +70,51 @@ void PoseHandler::Move(int step) noexcept
 
 void PoseHandler::TurnLeft(void) noexcept
 {
-    // 加速状态下有惯性：先沿原朝向前移一个单位，再转向
-    if (isFast()) {
-        Move(inertia);
+    if (!isReverse()) {
+        if (isFast()) {
+            Move(inertia);
+        }
+        pose.heading = TurnLeftHeading(pose.heading);
+    } else {
+        if (isFast()) {
+            Move(-inertia);
+        }
+        pose.heading = TurnRightHeading(pose.heading);
     }
-    pose.heading = TurnLeftHeading(pose.heading);
 }
-
 void PoseHandler::TurnRight(void) noexcept
 {
-    // 加速状态下有惯性：先沿原朝向前移一个单位，再转向
-    if (isFast()) {
-        Move(inertia);
+    if (!isReverse()) {
+        if (isFast()) {
+            Move(inertia);
+        }
+        pose.heading = TurnRightHeading(pose.heading);
+    } else {
+        if (isFast()) {
+            Move(-inertia);
+        }
+        pose.heading = TurnLeftHeading(pose.heading);
     }
-    pose.heading = TurnRightHeading(pose.heading);
 }
 
 void PoseHandler::FastToggle(void) noexcept
 {
-    currentSpeed = (currentSpeed == defaultSpeed) ? accelerateSpeed : defaultSpeed;
+    const int sign = (currentSpeed < 0) ? -1 : 1;
+    currentSpeed = sign * (isFast() ? defaultSpeed : accelerateSpeed);
 }
 
+void PoseHandler::ReverseToggle(void) noexcept
+{
+    currentSpeed = -1 * currentSpeed;
+}
 bool PoseHandler::isFast(void) const noexcept
 {
-    return currentSpeed > defaultSpeed;
+    return currentSpeed > defaultSpeed || currentSpeed < -defaultSpeed;
 }
-
+bool PoseHandler::isReverse(void) const noexcept
+{
+    return currentSpeed < 0;
+}
 Pose PoseHandler::Query(void) const noexcept
 {
     return pose;

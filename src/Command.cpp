@@ -20,12 +20,17 @@ void FastToggleCommand(PoseHandler& poseHandler)
 {
     poseHandler.FastToggle();
 }
+void ReverseToggleCommand(PoseHandler& poseHandler)
+{
+    poseHandler.ReverseToggle();
+}
 CommandCenter::CommandCenter(void)
 {
     commands['M'] = MoveCommand;
     commands['L'] = TurnLeftCommand;
     commands['R'] = TurnRightCommand;
     commands['F'] = FastToggleCommand;
+    commands['B'] = ReverseToggleCommand;
 }
 
 void CommandCenter::Execute(char command, PoseHandler& poseHandler) const noexcept

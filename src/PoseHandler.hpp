@@ -14,12 +14,14 @@ public:
 
 public:
     // 意图级操作：调用者不需要知道速度等内部细节
-    void MoveForward(void) noexcept;  // 沿当前朝向前进
-    void TurnLeft(void) noexcept;     // 左转（逆时针）
-    void TurnRight(void) noexcept;    // 右转（顺时针）
-    void FastToggle(void) noexcept;   // 普通速度 <-> 加速速度
+    void MoveForward(void) noexcept;    // 沿当前朝向前进
+    void TurnLeft(void) noexcept;       // 左转（逆时针）
+    void TurnRight(void) noexcept;      // 右转（顺时针）
+    void FastToggle(void) noexcept;     // 普通速度 <-> 加速速度
+    void ReverseToggle(void) noexcept;  // 转变速度正负
 
     bool isFast(void) const noexcept;
+    bool isReverse(void) const noexcept;
     Pose Query(void) const noexcept;
 
 private:
@@ -32,6 +34,7 @@ private:
     static constexpr int inertia = 1;
 
     Pose pose;
+
     int currentSpeed = defaultSpeed;
 };
 }  // namespace adas
