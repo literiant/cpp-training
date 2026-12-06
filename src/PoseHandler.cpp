@@ -86,7 +86,7 @@ void PoseHandler::TurnRight(void) noexcept
     pose.heading = TurnRightHeading(pose.heading);
 }
 
-void PoseHandler::SpeedToggle(void) noexcept
+void PoseHandler::FastToggle(void) noexcept
 {
     currentSpeed = (currentSpeed == defaultSpeed) ? accelerateSpeed : defaultSpeed;
 }

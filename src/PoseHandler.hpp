@@ -7,18 +7,17 @@ namespace adas
 class PoseHandler final
 {
 public:
-    explicit PoseHandler(const Pose& pose) noexcept;
-    ~PoseHandler() noexcept = default;
-
-    PoseHandler(const PoseHandler&) = delete;
-    PoseHandler& operator=(const PoseHandler&) = delete;
+    explicit PoseHandler(const Pose& pose) noexcept;      // 构造函数：接收 Pose 常量引用；explicit 防止隐式转换
+    ~PoseHandler() noexcept = default;                    // 析构函数，默认实现，不抛异常
+    PoseHandler(const PoseHandler&) = delete;             // 禁用拷贝构造
+    PoseHandler& operator=(const PoseHandler&) = delete;  // 禁用拷贝赋值
 
 public:
     // 意图级操作：调用者不需要知道速度等内部细节
     void MoveForward(void) noexcept;  // 沿当前朝向前进
     void TurnLeft(void) noexcept;     // 左转（逆时针）
     void TurnRight(void) noexcept;    // 右转（顺时针）
-    void SpeedToggle(void) noexcept;  // 普通速度 <-> 加速速度
+    void FastToggle(void) noexcept;   // 普通速度 <-> 加速速度
 
     bool isFast(void) const noexcept;
     Pose Query(void) const noexcept;

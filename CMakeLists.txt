@@ -1,5 +1,5 @@
 # 指定最低CMake版本要求，低于3.0的cmake无法构建
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.10)
 
 # 定义项目名 cpp-training，版本号 0.1.0
 PROJECT(cpp-training VERSION 0.1.0)

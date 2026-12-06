@@ -21,7 +21,7 @@ void TurnRightCommand::DoOperate(PoseHandler& poseHandler) const noexcept
 
 void FastToggleCommand::DoOperate(PoseHandler& poseHandler) const noexcept
 {
-    poseHandler.SpeedToggle();
+    poseHandler.FastToggle();
 }
 
 CommandCenter::CommandCenter(void)
