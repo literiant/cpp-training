@@ -4,39 +4,35 @@
 
 namespace adas
 {
-void MoveCommand::DoOperate(PoseHandler& poseHandler) const noexcept
+void MoveCommand(PoseHandler& poseHandler)
 {
     poseHandler.MoveForward();
 }
-
-void TurnLeftCommand::DoOperate(PoseHandler& poseHandler) const noexcept
+void TurnLeftCommand(PoseHandler& poseHandler)
 {
     poseHandler.TurnLeft();
 }
-
-void TurnRightCommand::DoOperate(PoseHandler& poseHandler) const noexcept
+void TurnRightCommand(PoseHandler& poseHandler)
 {
     poseHandler.TurnRight();
 }
-
-void FastToggleCommand::DoOperate(PoseHandler& poseHandler) const noexcept
+void FastToggleCommand(PoseHandler& poseHandler)
 {
     poseHandler.FastToggle();
 }
-
 CommandCenter::CommandCenter(void)
 {
-    commands['M'] = std::make_unique<MoveCommand>();
-    commands['L'] = std::make_unique<TurnLeftCommand>();
-    commands['R'] = std::make_unique<TurnRightCommand>();
-    commands['F'] = std::make_unique<FastToggleCommand>();
+    commands['M'] = MoveCommand;
+    commands['L'] = TurnLeftCommand;
+    commands['R'] = TurnRightCommand;
+    commands['F'] = FastToggleCommand;
 }
 
 void CommandCenter::Execute(char command, PoseHandler& poseHandler) const noexcept
 {
     const auto iter = commands.find(command);
     if (iter != commands.end()) {
-        iter->second->DoOperate(poseHandler);
+        iter->second(poseHandler);
     }
 }
 }  // namespace adas
