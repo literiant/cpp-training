@@ -1,9 +1,9 @@
 #include "CmderFactory.hpp"
 namespace adas
 {
-std::list<std::function<void(PoseHandler&)>> CmderFactory::GetCmders(const std::string& commands) const noexcept
+CommandList CmderFactory::GetCmders(const std::string& commands) const noexcept
 {
-    std::list<std::function<void(PoseHandler&)>> cmders;
+    CommandList cmders;
     for (const auto cmd : commands) {
         const auto it = cmderMap.find(cmd);
         if (it != cmderMap.end()) {

@@ -24,7 +24,7 @@ void ExecutorImpl::Execute(const std::string& commands) noexcept
 
     std::for_each(
         cmders.begin(), cmders.end(),
-        [this](const std::function<void(PoseHandler&)>& cmder) noexcept { cmder(poseHandler); });
+        [this](const Cmder& cmder) noexcept { cmder(poseHandler); });
 }
 
 Pose ExecutorImpl::Query() const noexcept

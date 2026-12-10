@@ -7,6 +7,9 @@
 #include "Command.hpp"
 namespace adas
 {
+using Cmder = std::function<void(PoseHandler&)>;
+using CommandList = std::list<Cmder>;
+
 class CmderFactory final
 {
 public:
@@ -16,10 +19,10 @@ public:
     CmderFactory& operator=(const CmderFactory&) noexcept = delete;
 
 public:
-    std::list<std::function<void(PoseHandler&)>> GetCmders(const std::string& commands) const noexcept;
+    CommandList GetCmders(const std::string& commands) const noexcept;
 
 private:
-    const std::unordered_map<char, std::function<void(PoseHandler&)>> cmderMap{
+    const std::unordered_map<char, Cmder> cmderMap{
         {'M', MoveCommand()},       {'L', TurnLeftCommand()},      {'R', TurnRightCommand()},
         {'F', FastToggleCommand()}, {'B', ReverseToggleCommand()},
     };
