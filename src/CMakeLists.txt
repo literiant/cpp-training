@@ -1,8 +1,8 @@
-# 定义变量 INCLUDE，值为项目根目录下的 include 文件夹路径
-SET(INCLUDE ${CMAKE_SOURCE_DIR}/include)
+# 定义变量 INCLUDE：公共接口目录 include + 源码根目录 src（支持 "cmder/..."、"core/..."、"common/..." 前缀包含）
+SET(INCLUDE ${CMAKE_SOURCE_DIR}/include ${CMAKE_SOURCE_DIR}/src)
 
-# 自动搜集当前目录下所有 .cpp 文件，存入 SOURCE 变量
-FILE(GLOB SOURCE "*.cpp")
+# 递归搜集当前目录及子目录下所有 .cpp 文件，存入 SOURCE 变量
+FILE(GLOB_RECURSE SOURCE "*.cpp")
 
 # 从 SOURCE 列表里移除 Main.cpp（大写M）
 LIST(REMOVE_ITEM SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/Main.cpp)

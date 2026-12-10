@@ -4,8 +4,8 @@
 #include <functional>
 #include <new>
 
-#include "CmderFactory.hpp"
-#include "Singleton.hpp"
+#include "cmder/CmderFactory.hpp"
+#include "common/Singleton.hpp"
 
 namespace adas
 {
