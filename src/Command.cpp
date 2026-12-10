@@ -4,33 +4,53 @@
 
 namespace adas
 {
-void MoveCommand(PoseHandler& poseHandler)
+class MoveCommand final
 {
-    poseHandler.MoveForward();
-}
-void TurnLeftCommand(PoseHandler& poseHandler)
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
+        poseHandler.MoveForward();
+    }
+};
+class TurnLeftCommand final
 {
-    poseHandler.TurnLeft();
-}
-void TurnRightCommand(PoseHandler& poseHandler)
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
+        poseHandler.TurnLeft();
+    }
+};
+class TurnRightCommand final
 {
-    poseHandler.TurnRight();
-}
-void FastToggleCommand(PoseHandler& poseHandler)
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
+        poseHandler.TurnRight();
+    }
+};
+class FastToggleCommand final
 {
-    poseHandler.FastToggle();
-}
-void ReverseToggleCommand(PoseHandler& poseHandler)
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
+        poseHandler.FastToggle();
+    }
+};
+class ReverseToggleCommand final
 {
-    poseHandler.ReverseToggle();
-}
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept
+    {
+        poseHandler.ReverseToggle();
+    }
+};
 CommandCenter::CommandCenter(void)
 {
-    commands['M'] = MoveCommand;
-    commands['L'] = TurnLeftCommand;
-    commands['R'] = TurnRightCommand;
-    commands['F'] = FastToggleCommand;
-    commands['B'] = ReverseToggleCommand;
+    commands['M'] = MoveCommand{};
+    commands['L'] = TurnLeftCommand{};
+    commands['R'] = TurnRightCommand{};
+    commands['F'] = FastToggleCommand{};
+    commands['B'] = ReverseToggleCommand{};
 }
 
 void CommandCenter::Execute(char command, PoseHandler& poseHandler) const noexcept
