@@ -15,8 +15,9 @@ ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept : poseHandler(pose)
 
 void ExecutorImpl::Execute(const std::string& commands) noexcept
 {
-    for (const auto command : commands) {
-        commandCenter.Execute(command, poseHandler);
+    const auto cmders = cmderFactory.GetCmders(commands);
+    for (const auto& cmder : cmders) {
+        cmder(poseHandler);
     }
 }
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Command.hpp"
+#include "CmderFactory.hpp"
 #include "Executor.hpp"
 #include "PoseHandler.hpp"
 
@@ -20,7 +20,7 @@ public:
     Pose Query(void) const noexcept override;
 
 private:
-    PoseHandler poseHandler;      // 状态：由 PoseHandler 持有并修改
-    CommandCenter commandCenter;  // 命令系统：由 CommandCenter 负责分发
+    PoseHandler poseHandler;    // 状态：由 PoseHandler 持有并修改
+    CmderFactory cmderFactory;  // 命令系统：由 CmderFactory 解析出命令对象列表
 };
 }  // namespace adas

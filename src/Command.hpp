@@ -1,20 +1,37 @@
 #pragma once
 
-#include <functional>
-#include <unordered_map>
 namespace adas
 {
 class PoseHandler;
-// 命令中心：负责“字符 -> 命令”的注册与分发
-class CommandCenter final
+
+// 命令函数对象：每个字符指令对应一个类，重载 operator()
+class MoveCommand final
 {
 public:
-    CommandCenter(void);
+    void operator()(PoseHandler& poseHandler) const noexcept;
+};
 
-    // 执行一个字符指令；未知指令直接忽略
-    void Execute(char command, PoseHandler& poseHandler) const noexcept;
+class TurnLeftCommand final
+{
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept;
+};
 
-private:
-    std::unordered_map<char, std::function<void(PoseHandler&)>> commands;
+class TurnRightCommand final
+{
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept;
+};
+
+class FastToggleCommand final
+{
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept;
+};
+
+class ReverseToggleCommand final
+{
+public:
+    void operator()(PoseHandler& poseHandler) const noexcept;
 };
 }  // namespace adas
