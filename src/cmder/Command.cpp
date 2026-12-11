@@ -4,25 +4,26 @@
 
 namespace adas
 {
+// functor 退化为薄壳：字符 → 解释器；规则在 RuleTable 数据里，不在这里
 void MoveCommand::operator()(PoseHandler& poseHandler) const noexcept
 {
-    poseHandler.MoveForward();
+    poseHandler.Run('M');
 }
 void TurnLeftCommand::operator()(PoseHandler& poseHandler) const noexcept
 {
-    poseHandler.TurnLeft();
+    poseHandler.Run('L');
 }
 void TurnRightCommand::operator()(PoseHandler& poseHandler) const noexcept
 {
-    poseHandler.TurnRight();
+    poseHandler.Run('R');
 }
 void FastToggleCommand::operator()(PoseHandler& poseHandler) const noexcept
 {
-    poseHandler.FastToggle();
+    poseHandler.Run('F');
 }
 void ReverseToggleCommand::operator()(PoseHandler& poseHandler) const noexcept
 {
-    poseHandler.ReverseToggle();
+    poseHandler.Run('B');
 }
 
 }  // namespace adas

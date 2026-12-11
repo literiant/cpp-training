@@ -14,7 +14,7 @@ Executor* Executor::NewExecutor(const Pose& pose, Vehicle vehicle) noexcept
     return new (std::nothrow) ExecutorImpl(pose, vehicle);
 }
 
-ExecutorImpl::ExecutorImpl(const Pose& pose, Vehicle vehicle) noexcept : poseHandler(pose, RulesFor(vehicle))
+ExecutorImpl::ExecutorImpl(const Pose& pose, Vehicle vehicle) noexcept : poseHandler(pose, FactsFor(vehicle))
 {
 }
 
